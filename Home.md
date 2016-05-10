@@ -20,15 +20,15 @@ catkin config --install
 catkin build
 ```
 
-### Terminal Robot
+### NAO Robot
 
-Najprostszą implementacją spełniającą wymogi API jest Terminal Robot. Interakcja z robotem następuje poprzez konsolę bądź mikrofon i głośniki podłączone do komputera. Istnieje też możliwość podłączenia kamery (Kinect) i pobierania za jej pomocą obrazu. 
+NAO jest mobilnym robotem humanoidalnym, dla którego przygotowany został zestaw pakietów interfejsujących go z platformą RAPP. Z punktu widzenia twórcy aplikacji istotny jest fakt, że równocześnie stworzony został zbiór pakietów, które pozwalają testować aplikacje bez posiadania fizycznego robota. Interakcja z robotem następuje poprzez konsolę bądź mikrofon i głośniki podłączone do komputera. Istnieje też możliwość podłączenia kamery (Kinect) i pobierania za jej pomocą obrazu. 
 
 ```bash
 cd
-mkdir -p rapp/rapp-robot-terminal/src
-cd rapp/rapp-robot-terminal/src
-git clone https://github.com/maciek-slon/rapp-robot-terminal.git
+mkdir -p rapp/rapp-robot-nao/src
+cd rapp/rapp-robot-nao/src
+git clone https://github.com/rapp-project/rapp-robot-nao.git
 cd ..
 source ~/rapp/rapp-api/install/setup.bash
 catkin init

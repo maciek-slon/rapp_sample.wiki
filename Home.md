@@ -22,6 +22,8 @@ catkin build
 
 ### Terminal Robot
 
+Najprostszą implementacją spełniającą wymogi API jest Terminal Robot. Interakcja z robotem następuje poprzez konsolę bądź mikrofon i głośniki podłączone do komputera. Istnieje też możliwość podłączenia kamery (Kinect) i pobierania za jej pomocą obrazu. 
+
 ```bash
 cd
 mkdir -p rapp/rapp-robot-terminal/src

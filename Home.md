@@ -1,8 +1,10 @@
-# Instalacja pakietów systemowych
+# Instalacja systemu
 
-# Instalacja ROS
+## Instalacja pakietów systemowych
 
-# Instalacja RAPP
-## API
-## Terminal Robot
-## Sample Apps
+## Instalacja ROS
+
+## Instalacja RAPP
+### API
+### Terminal Robot
+### Sample Apps

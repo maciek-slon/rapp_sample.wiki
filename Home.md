@@ -38,6 +38,8 @@ catkin build
 
 ### Sample Apps
 
+W celu usprawnienia pracy i stworzenia bazy do rozwoju własnych aplikacji, przygotowane zostało kilka przykładowych pakietów. Każdy z nich skupia się na innej części API, a więc wizji, nawigacji oraz komunikacji. 
+
 ```bash
 cd
 mkdir -p rapp/rapp-apps/src

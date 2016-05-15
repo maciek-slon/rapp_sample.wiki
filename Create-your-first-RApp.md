@@ -263,3 +263,43 @@ int main(int argc, char * argv[]) {
 ```
 
 It does almost nothing. First object, [`rapp::robot::info`](https://github.com/rapp-project/rapp-robots-api/tree/cpp/cpp/includes/rapp-robots-api/info), is used to store some general information about application. When constructed, `argc` and `argv` should be passed, and all commandline arguments will be parsed. For us the most important one is `--base_path`, which is then available through `info.base_path()` method. 
+
+#### Build your app
+
+At this moment, your application is ready to be built. Again, **cmake** or **catkin** could be used to automate this process.
+
+##### cmake
+
+For **cmake**, make sure you have all the environment variables set at first place:
+
+```bash
+export Rapp_DIR=$RAPP_BASE/rapp-api/install/share/Rapp
+export RappRobots_DIR=$RAPP_BASE/rapp-api/install/share/RappRobots
+export LD_LIBRARY_PATH=$RAPP_BASE/rapp-api/install/lib:$LD_LIBRARY_PATH
+```
+
+Then create build space for your application and compile it:
+
+```bash
+mkdir -p  $RAPP_BASE/rapp-apps/build/tutorial
+cd $RAPP_BASE/rapp-apps/build/tutorial
+cmake  $RAPP_BASE/rapp-apps/src/tutorial -DCMAKE_INSTALL_PREFIX=$RAPP_BASE/rapp-apps/install/tutorial
+make install
+```
+
+You can then find your application in `$RAPP_BASE/rapp-apps/install/tutorial` directory. There should be `run.sh` script, and binary should be inside `bin` subdirectory.
+
+##### catkin
+
+For **catkin** it is required to source proper files from API:
+
+```bash
+source $RAPP_BASE/rapp-api/install/setup.bash
+```
+
+Then you just have to reinvoke **catkin** in your already created package:
+
+```bash
+cd $RAPP_BASE/rapp-apps
+catkin build
+```

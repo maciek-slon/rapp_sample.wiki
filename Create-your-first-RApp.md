@@ -189,7 +189,7 @@ create_rapp(
 )
 ```
 
-This macro can do more, and its syntax is:
+After compilation, binaries will be put inside `bin` subdirectory. This macro can do more, and its syntax is:
 
 ```cmake
 create_rapp(
@@ -227,3 +227,21 @@ The most important parts are:
 * `maintainer` - put your name and email there
 * `buildtool_depend` - instruct **catkin** to treat this as a **cmake** package
 * `build_depend` - instruct **catkin** to search for dependencies before build
+
+##### run.sh
+
+When your application will be deployed on the robot, this script will be used to launch it. IT will be called by **core agent** and absolute path to the application directory will be passed as first argument, i.e.
+
+```bash
+run.sh /home/nao/rapps/tutorial
+```
+
+This path should be used when invoking binary and to open all other files. Basic `run.sh` should look as follows:
+
+```bash
+#!/bin/bash
+
+$1/bin/tutorial --base_path $1
+```
+
+It will call `tutorial` binary from `bin` subdirectory and pass path to the application root dir as the `--bae_path` argument.

@@ -202,3 +202,28 @@ create_rapp(
 * `NAME` specifies name of the application. Final executable name will be set to this variable.
 * `SRCS` is a list of one or more source files that will be compiled to create application.
 * `LIBS` is an optional list of additional libraries that should be linked to final executable.
+
+##### package.xml
+
+This file stores information for **catkin** build tool. It's short and rather easy to understand:
+
+```xml
+<package format="2">
+  <name>tutorial</name>
+  <version>0.2.0</version>
+  <description>Sample RAPP application</description>
+  <maintainer email="mail@domain">Your Name</maintainer>
+  <license>BSD</license>
+
+  <buildtool_depend>cmake</buildtool_depend>
+
+  <build_depend>rapp-robots-api</build_depend>
+</package>
+```
+
+The most important parts are:
+* `name` - should be the same as project name in `CMakeLists.txt` and folder name
+* `description` - should summarize in few words what this application will do
+* `maintainer` - put your name and email there
+* `buildtool_depend` - instruct **catkin** to treat this as a **cmake** package
+* `build_depend` - instruct **catkin** to search for dependencies before build

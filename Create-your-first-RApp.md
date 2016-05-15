@@ -81,21 +81,49 @@ After successful build all the required directories should be created in `RAPP_B
 
 ### Build and install sample RApp
 
-To compile RApp, some environment vars should be set:
+#### Preparing source tree
+
+Again, first step is to prepare source tree and download code from repository.
 
 ```bash
-export Rapp_DIR=/home/nao/rapp/install/share/Rapp
-export RappRobots_DIR=/home/nao/rapp/install/share/RappRobots
-export LD_LIBRARY_PATH=/home/nao/rapp/install/lib:$LD_LIBRARY_PATH
+mkdir -p $RAPP_BASE/rapp-apps/src
+cd $RAPP_BASE/rapp-apps/src
+git clone https://github.com/maciek-slon/rapp_sample.git rapp-samples
+```
+
+##### CMake
+
+To compile RApp using pure **cmake**, some environment vars should be set:
+
+```bash
+export Rapp_DIR=$RAPP_BASE/rapp-api/install/share/Rapp
+export RappRobots_DIR=$RAPP_BASE/rapp-api/install/share/RappRobots
+export LD_LIBRARY_PATH=$RAPP_BASE/rapp-api/install/lib:$LD_LIBRARY_PATH
 ```
 
 Now sample RApps can be built:
 
 ```bash
-cd /home/nao/
-git clone https://github.com/maciek-slon/rapp_sample.git
-mkdir build
-cd build
-cmake ../rapp_sample -DCMAKE_INSTALL_PREFIX=/home/nao/rapp_sample/install
+mkdir -p  $RAPP_BASE/rapp-apps/build/rapp-samples
+cd $RAPP_BASE/rapp-apps/build/rapp-samples
+cmake  $RAPP_BASE/rapp-apps/src/rapp-samples -DCMAKE_INSTALL_PREFIX=$RAPP_BASE/rapp-apps/install/rapp-samples
 make install
+```
+
+##### Catkin
+
+Whole process is a little bit easier, if **catkin** is used. First, environment variables must be set by invoking:
+
+```bash
+source $RAPP_BASE/rapp-api/install/setup.bash
+```
+
+After this step instructions are similar to those for building API:
+
+```bash
+cd $RAPP_BASE/rapp-apps
+catkin init
+catkin config --install
+catkin config --isolate-install
+catkin build
 ```

@@ -256,8 +256,8 @@ Now let's take a look at `main.cpp` with source of out application (at last):
 #include <rapp-robots-api/info/info.hpp>
 
 int main(int argc, char * argv[]) {
-	rapp::robot::info info(argc, argv)
-	std::cout << "Hello world! Application is run from: " << info.base_path() << \n";
+	rapp::robot::info info(argc, argv);
+	std::cout << "Hello world! Application is run from: " << info.base_path() << "\n";
 	return 0;
 }
 ```

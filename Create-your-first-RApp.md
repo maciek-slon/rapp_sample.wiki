@@ -245,3 +245,21 @@ $1/bin/tutorial --base_path $1
 ```
 
 It will call `tutorial` binary from `bin` subdirectory and pass path to the application root dir as the `--bae_path` argument.
+
+##### main.cpp
+
+Now let's take a look at `main.cpp` with source of out application (at last):
+
+```c++
+#include <iostream>
+
+#include <rapp-robots-api/info/info.hpp>
+
+int main(int argc, char * argv[]) {
+	rapp::robot::info info(argc, argv)
+	std::cout << "Hello world! Application is run from: " << info.base_path() << \n";
+	return 0;
+}
+```
+
+It does almost nothing. First object, [`rapp::robot::info`](https://github.com/rapp-project/rapp-robots-api/tree/cpp/cpp/includes/rapp-robots-api/info), is used to store some general information about application. When constructed, `argc` and `argv` should be passed, and all commandline arguments will be parsed. For us the most important one is `--base_path`, which is then available through `info.base_path()` method. 

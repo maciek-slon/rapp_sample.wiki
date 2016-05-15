@@ -127,3 +127,80 @@ catkin config --install
 catkin config --isolate-install
 catkin build
 ```
+
+### Create your own RApp
+
+#### Create package
+
+The easiest way to create your own RAPP application is to copy sample and change few names in files.
+
+```bash
+cd $RAPP_BASE/rapp-apps/src
+cp rapp-samples/rapp_sample tutorial -r
+```
+
+There are four important files you have to take a look at:
+* `CMakeLists.txt` contains instructions for build system
+* `package.xml` keeps some information of package for **catkin**
+* `run.sh` will be used by core agent to run your app
+* `main.cpp` is a main source file for your app
+
+##### CMakeLists.txt
+
+Instructions on how to build and install your application are kept in `CMakeLists.txt` file. It is used by both **cmake** and **catkin**. Let's take a look inside. Remember to change names according to your RApp name.
+
+File begins with some CMake requirements and project name:
+
+```cmake
+cmake_minimum_required (VERSION 2.8)
+project (tutorial)
+```
+
+Next step is to find both API libraries:
+
+```cmake
+find_package(Rapp REQUIRED)
+find_package(RappRobots REQUIRED)
+```
+
+**Note:** it is required to either set environment variables `Rapp_DIR` and `RappRobots_DIR` or source `setup.bash` from `rapp-api/install` directory.
+
+When API modules are found we can import RAPP macros, that will enable us to build RApps with just few lines of CMake code:
+
+```cmake
+set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} ${Rapp_DIR})
+include(RappMacros)
+```
+
+First of those macros is `setup_rapp`, which includes all required header files for compiler and sets directories for linker. 
+
+```cmake
+setup_rapp()
+```
+
+**Note:** It is required to either set `LD_LIBRARY_PATH` or source `bash.rc` from `rapp-api/install` directory to set proper linker paths.
+
+Last macro instructs build system to create new RApp with the same name as a project (in our case it will be `tutorial`) from specified source files:
+
+```cmake
+create_rapp(
+	NAME ${PROJECT_NAME}
+	SRCS main.cpp
+)
+```
+
+This macro can do more, and its syntax is:
+
+```cmake
+create_rapp(
+	NAME rapp_name
+	SRCS file1 [, file2, ...]
+	[LIBS lib1, lib2, ...]
+)
+```
+
+`NAME` specifies name of the application. Final executable name will be set to this variable.
+
+`SRCS` is a list of one or more source files that will be compiled to create application.
+
+`LIBS` is an optional list of additional libraries that should be linked to final executable.

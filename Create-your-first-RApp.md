@@ -104,9 +104,9 @@ export LD_LIBRARY_PATH=$RAPP_BASE/rapp-api/install/lib:$LD_LIBRARY_PATH
 Now sample RApps can be built:
 
 ```bash
-mkdir -p  $RAPP_BASE/rapp-apps/build/rapp-samples
-cd $RAPP_BASE/rapp-apps/build/rapp-samples
-cmake  $RAPP_BASE/rapp-apps/src/rapp-samples -DCMAKE_INSTALL_PREFIX=$RAPP_BASE/rapp-apps/install/rapp-samples
+mkdir -p  $RAPP_BASE/rapp-apps/build/rapp_sample
+cd $RAPP_BASE/rapp-apps/build/rapp_sample
+cmake  $RAPP_BASE/rapp-apps/src/rapp-samples/rapp_sample -DCMAKE_INSTALL_PREFIX=$RAPP_BASE/rapp-apps/install/rapp_sample
 make install
 ```
 

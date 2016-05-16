@@ -203,7 +203,7 @@ create_rapp(
 * `NAME` specifies name of the application. Final executable name will be set to this variable.
 * `SRCS` is a list of one or more source files that will be compiled to create application.
 * `LIBS` is an optional list of additional libraries that should be linked to final executable.
-* `FILES` is an optional list of files, that should be copied to `share` subdirectory in `install` directory.
+* `FILES` is an optional list of files, that should be copied to `share/NAME` subdirectory in `install` directory.
 
 ##### package.xml
 

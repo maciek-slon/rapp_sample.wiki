@@ -47,7 +47,7 @@ Listening to answer from human player is possible using `word_spotting` method. 
 
     // start word spotting until proper word will be recognized
     do {
-        result = comm::word_spotting(words);
+        result = comm.word_spotting(words);
 
         // if player wants to end the game
         if (result == "stop") {
@@ -83,10 +83,10 @@ Now, when we know, that player is ready, it's time to start asking questions. As
         std::string question;
         question += "Is your number greater than " + std::to_string(middle) + "?";
         // ask the question
-        comm::text_to_speech(question);
+        comm.text_to_speech(question);
         // wait for an answer
         do {
-            result = comm::word_spotting(words);
+            result = comm.word_spotting(words);
 
             // if player wants to end the game
             if (result == "stop") {

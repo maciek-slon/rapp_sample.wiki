@@ -134,7 +134,7 @@ This will instruct build system to copy `win.ogg` to `share` subdirectory of you
 Next, you have to get the path to your file using `rapp::robot::info` class (method `get_path`), and pass it to `play_audio`:
 
 ```c++
-    comm.play_audio(info.get_path("share/win.ogg"));
+    comm.play_audio(info.get_path("share/talk_to_me/win.ogg"));
 ```
 
 And that's all. More methods for communication (like sound recording, silence detection etc.) can be found in [rapp::robot::communication](https://github.com/rapp-project/rapp-robots-api/tree/cpp/cpp/includes/rapp-robots-api/communication) docs.

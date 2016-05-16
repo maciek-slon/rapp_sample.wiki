@@ -4,3 +4,10 @@ Most of the robots, that are designed to interact with people, are equipped with
 
 ### Color recognition
 
+<= 18 - Red
+<= 40 - Orange
+<= 69 - Yellow
+<= 168 - Green
+<= 251 - Blue
+<= 318 - Violet
+<= 360 - Red

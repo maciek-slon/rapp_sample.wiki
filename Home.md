@@ -1,6 +1,6 @@
 ### Getting started
 
-* [[Create your first RApp]] - Download and compile API packages, check sample applications and create your first RApp
+* [[Create your first RApp]] - Download and compile API packages, check sample applications and create your first RAPP application from scratch
 
 ### Sample applications
 

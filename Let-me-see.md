@@ -36,9 +36,83 @@ and after `info` object add new one:
 
 ```c++
 int main(int argc, char * argv[]) {
+    // create info module
     rapp::robot::info info(argc, argv);
     // create communication module
     rapp::robot::communication comm(argc, argv);
     // create vision module
     rapp::robot::vision vis(argc, argv);
 ```
+
+To get image, use `capture_image` method. As an argument id of the camera should be passed, along with selected resolution and image format. In our case it's camera nr 0, VGA resolution (3), and we want the image to be encoded as `png`. 
+
+```c++
+    rapp::object::picture::Ptr picture;
+    picture = vis.capture_image(0, 3, "png");
+```
+
+Rapp format for pictures is used as an interchange format with other RAPP services, but to process image using OpenCV library it is required to convert it to cv::Mat. It can be done using a combination of `picture::byteArray()` method with `imdecode` from OpenCV:
+
+```c++
+    // convert captured image to OpenCV format
+    cv::Mat img;
+    img = cv::imdecode(picture->bytearray(), CV_LOAD_IMAGE_ANYDEPTH);
+```
+
+At this point we can work with OpenCV for all further processing. First we have to convert image to HSV color space and cut middle part of the image:
+
+```c++
+    // change color space to HSV
+    cv::cvtColor(img, img, CV_BGR2HSV);
+
+    // check image size and cut middle part
+    cv::Size s = img.size();
+    int sx = s.width * 0.3;
+    int sy = s.height * 0.3;
+    int w = 0.4 * s.width;
+    int h = 0.4 * s.height;
+
+    img = img(cv::Rect(sx, sy, w, h));
+```
+
+Next part is to calculate histogram for hue channel. We set the ranges to ones defined at the beginning, but we have to remember, that in OpenCV hue channel is scaled to half of the values, from 0-360 to 0-180. All the values for `cv::calcHist` must be carefully filled. For further information about histogram calculation, refer to [the OpenCV docs](http://docs.opencv.org/2.4/doc/tutorials/imgproc/histograms/histogram_calculation/histogram_calculation.html).
+
+```c++
+    // create ranges for histogram; note, that hue values are divided by 2 in OpenCV
+    int hbins = 7; 
+    int histSize[] = { hbins }; // set number of histogram bins
+    float hranges[] = {0, 10, 29, 35, 85, 126, 160, 181};
+    const float * ranges[] = { hranges };
+    int channels[] = { 0 }; // use only H channel
+    int numImages = 1; // we have only one image
+    bool uniform = false; // non-uniform bin ranges
+    bool accumulate = false; // do not accumulate output values
+    int dims = 1; // we compute histogram for only one channel
+
+    // calculate histogram for hue channel
+    cv::MatND hist;
+    cv::calcHist(&img, numImages, channels, cv::Mat(), hist, dims, histSize, ranges, uniform, accumulate);
+```
+
+
+
+```c++
+    // add first and last bin, as both are for red color
+    hist.at<float>(0) += hist.at<float>(hbins-1);
+
+    // find maximum value
+    float max = -1;
+    int maxid = -1;
+    for (int i = 0; i < hbins - 2; ++i) {
+        if (hist.at<float>(i) > max) {
+            max = hist.at<float>(i);
+            maxid = i;
+        }
+    }
+
+    // tell the name of the dominant color
+    std::vector<std::string> colors = {"red", "orange", "yelow", "green", "blue", "violet", "red"};
+    comm.text_to_speech(colors[maxid]);
+
+    return 0;
+}

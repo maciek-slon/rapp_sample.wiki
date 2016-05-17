@@ -9,6 +9,7 @@ To compile RApps only `rapp-api` and `rapp-robots-api` repositories are needed. 
       * `src` - sources 
          * `rapp-api` - common API for all projects
          * `rapp-robots-api` - robot-related API (vision, navigation, communication etc.)
+         * `rapp-cloud-api` - API for cloud services
       * `build` - build space, where all the compilation artifacts are kept
       * `install` - place, where API will be installed after successfull build
    * `rapp-apps` - RAPP applications will be kept here
@@ -40,6 +41,7 @@ mkdir -p $RAPP_BASE/rapp-api/src
 cd $RAPP_BASE/rapp-api/src
 git clone -b wut https://github.com/rapp-project/rapp-api.git
 git clone -b cpp https://github.com/rapp-project/rapp-robots-api.git
+git clone https://github.com/maciek-slon/rapp-cloud-api.git
 ```
 
 ##### CMake
@@ -60,6 +62,16 @@ After successful build of API you can compile robots API:
 mkdir -p $RAPP_BASE/rapp-api/build/rapp-robots-api
 cd $RAPP_BASE/rapp-api/build/rapp-robots-api
 cmake $RAPP_BASE/rapp-api/src/rapp-robots-api -DCMAKE_INSTALL_PREFIX=$RAPP_BASE/rapp-api/install -DRapp_DIR=$RAPP_BASE/rapp-api/install/share/Rapp -DBUILD_ALL=ON
+make
+make install
+```
+
+and cloud API:
+
+```bash
+mkdir -p $RAPP_BASE/rapp-api/build/rapp-cloud-api
+cd $RAPP_BASE/rapp-api/build/rapp-cloud-api
+cmake $RAPP_BASE/rapp-api/src/rapp-cloud-api -DCMAKE_INSTALL_PREFIX=$RAPP_BASE/rapp-api/install -DRapp_DIR=$RAPP_BASE/rapp-api/install/share/Rapp -DBUILD_ALL=ON
 make
 make install
 ```

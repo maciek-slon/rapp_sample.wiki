@@ -94,7 +94,7 @@ Next part is to calculate histogram for hue channel. We set the ranges to ones d
     cv::calcHist(&img, numImages, channels, cv::Mat(), hist, dims, histSize, ranges, uniform, accumulate);
 ```
 
-
+As a last step we have to add first and last bin of the histogram (as both are for the red color) and find maximum value. After that robot is ready to tel the color of the object.
 
 ```c++
     // add first and last bin, as both are for red color
@@ -112,7 +112,7 @@ Next part is to calculate histogram for hue channel. We set the ranges to ones d
 
     // tell the name of the dominant color
     std::vector<std::string> colors = {"red", "orange", "yelow", "green", "blue", "violet", "red"};
-    comm.text_to_speech(colors[maxid]);
+    comm.text_to_speech(std:string("I can see the ") + colors[maxid] + " color!");
 
     return 0;
 }

@@ -35,6 +35,7 @@ We also need some other modules, like robot capabilities and some system depende
 #include <rapp-robots-api/communication/communication.hpp>
 #include <rapp-robots-api/navigation/navigation.hpp>
 
+// convenience alias for camera parameters
 namespace cp = rapp::robot::vision::camera_params;
 ```
 
@@ -63,4 +64,33 @@ Assuming we know exactly global position of our points of interest, we can just 
 
     // call cloud service
     int door_angle = rapp::cloud::hazard_detection_door_check(pic);
+```
+
+If returned value is greater than 1, it means that door are probably opened:
+
+```c++
+    if (door_angle > 1)
+        comm.text_to_speech("You've left the door open!");
+```
+
+Another possible hazard is light source. We have to change camera parameters to very low exposure to register only the light, without any background:
+
+```c++
+    // change camera parameters
+    camera_params[cp::auto_exposure] = 0;
+    camera_params[cp::exposure] = 10;
+    vis.set_camera_params(0, camera_params);
+
+    // capture image
+    rapp::object::picture::Ptr pic = vis.capture_image(0, 3, "png");
+
+    // call cloud service
+    int light_level = rapp::cloud::hazard_detection_light_check(pic);
+```
+
+If light level is greater than 30 it means, that light is probably left switched on:
+
+```c++
+    if (light_level) > 30
+        comm.text_to_speech("Don't forget to turn off the lights!");
 ```

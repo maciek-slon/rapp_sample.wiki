@@ -13,3 +13,54 @@ Scenario is as follows:
 * look directly at the lamp
 * take a photo with short exposure
 * call cloud service to estimate light level
+
+### Coding time
+
+Let's dive directly into important code parts. Headers for cloud interaction can be found in `rapp-cloud-api` directory. We need two of them:
+
+```c++
+#include <rapp-cloud-api/hazard_detection_door_check.hpp>
+#include <rapp-cloud-api/hazard_detection_light_check.hpp>
+```
+
+We also need some other modules, like robot capabilities and some system dependencies:
+
+```c++
+#include <map>
+#include <string>
+
+#include <rapp/objects/picture/picture.hpp>
+#include <rapp-robots-api/info/info.hpp>
+#include <rapp-robots-api/vision/vision.hpp>
+#include <rapp-robots-api/communication/communication.hpp>
+#include <rapp-robots-api/navigation/navigation.hpp>
+
+namespace cp = rapp::robot::vision::camera_params;
+```
+
+At the start of the application we have to create robot-related objects:
+
+```c++
+int main(int argc, char* argv[]) {
+    rapp::robot::info info(argc, argv);
+    rapp::robot::vision vis(argc, argv);
+    rapp::robot::communication comm(argc, argv);
+    rapp::robot::navigation nav(argc, argv);
+}
+```
+
+Assuming we know exactly global position of our points of interest, we can just hardcode it. Look at first point, take the photo and call cloud service:
+
+```c++
+    std::map<int, int> camera_params;
+
+    // change camera parameters
+    camera_params[cp::auto_exposure] = 1;
+    vis.set_camera_params(0, camera_params);
+
+    // capture image
+    rapp::object::picture::Ptr pic = vis.capture_image(0, 3, "png");
+
+    // call cloud service
+    int door_angle = rapp::cloud::hazard_detection_door_check(pic);
+```

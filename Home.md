@@ -4,5 +4,11 @@
 
 ### Sample applications
 
+#### Robot capabilities
+
 * [[Talk to me]] - Number guessing game as an example of robot communication module
 * [[Let me see]] - Recognize dominant color on the image. Shows how to use robot vision module and convert images back and forth between rapp::object::picture and cv::Mat.
+
+#### Cloud services
+
+* [[Hazard detection]] - Use cloud services to detect hazard situations, like door left open or light left switched on

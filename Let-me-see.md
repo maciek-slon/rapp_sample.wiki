@@ -121,6 +121,7 @@ As a last step we have to add first and last bin of the histogram (as both are f
 
     return 0;
 }
+```
 
 ### CMake changes
 

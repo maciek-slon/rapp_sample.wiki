@@ -1,8 +1,8 @@
-#Getting started
+## Getting started
 
 * [[Create your first RApp]]
 
-**Sample applications**
+## Sample applications**
 
 **Robot capabilities**
 

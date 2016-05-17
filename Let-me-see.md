@@ -44,11 +44,16 @@ int main(int argc, char * argv[]) {
     rapp::robot::vision vis(argc, argv);
 ```
 
-To get image, use `capture_image` method. As an argument id of the camera should be passed, along with selected resolution and image format. In our case it's camera nr 0, VGA resolution (3), and we want the image to be encoded as `png`. 
+To get image, use `capture_image` method. As an argument id of the camera should be passed, along with selected resolution and image format. In our case it's camera nr 0, VGA resolution (3), and we want the image to be encoded as `png`. We can also inform user, that image is going to be acquired.
 
 ```c++
+    comm.text_to_speech("Show me something!");
+    std::this_thread::sleep_for(std::chrono::seconds(2));
+    
     rapp::object::picture::Ptr picture;
     picture = vis.capture_image(0, 3, "png");
+
+    comm.text_to_speech("Ok");
 ```
 
 Rapp format for pictures is used as an interchange format with other RAPP services, but to process image using OpenCV library it is required to convert it to cv::Mat. It can be done using a combination of `picture::byteArray()` method with `imdecode` from OpenCV:
@@ -116,3 +121,23 @@ As a last step we have to add first and last bin of the histogram (as both are f
 
     return 0;
 }
+
+### CMake changes
+
+In order to use external libraries, two things must be changed in CMakeLists.txt file. First, you have to find the OpenCV library:
+
+```cmake
+find_package(OpenCV REQUIRED)
+```
+
+Proper libraries must be also linked to our executable, using `create_rapp` macro:
+
+```cmake
+create_rapp(
+    NAME ${PROJECT_NAME}
+    SRCS main.cpp
+    LIBS ${OpenCV_LIBS}
+)
+```
+
+Now whole project should build without problems. For full source code, go to [let_me_see sample app](https://github.com/maciek-slon/rapp_sample/tree/master/let_me_see).

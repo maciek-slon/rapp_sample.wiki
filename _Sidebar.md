@@ -2,13 +2,13 @@
 
 * [[Create your first RApp]]
 
-## Sample applications**
+## Sample applications
 
-**Robot capabilities**
+### Robot capabilities
 
 * [[Talk to me]]
 * [[Let me see]]
 
-**Cloud services**
+### Cloud services
 
 * [[Hazard detection]] 

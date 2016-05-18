@@ -82,7 +82,7 @@ Another possible hazard is light source. We have to change camera parameters to 
     vis.set_camera_params(0, camera_params);
 
     // capture image
-    rapp::object::picture::Ptr pic = vis.capture_image(0, 3, "png");
+    pic = vis.capture_image(0, 3, "png");
 
     // call cloud service
     int light_level = rapp::cloud::hazard_detection_light_check(pic);

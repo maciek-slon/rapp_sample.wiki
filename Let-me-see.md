@@ -30,6 +30,9 @@ After [creating a new application](Create your first RApp), you have to include 
 #include <rapp-robots-api/vision/vision.hpp>
 
 #include <opencv2/opencv.hpp>
+
+// convenience alias for camera resolution enum
+using cr = rapp::robot::vision::camera_resolution;
 ```
 
 and after `info` object add new one:
@@ -44,14 +47,14 @@ int main(int argc, char * argv[]) {
     rapp::robot::vision vis(argc, argv);
 ```
 
-To get image, use `capture_image` method. As an argument id of the camera should be passed, along with selected resolution and image format. In our case it's camera nr 0, VGA resolution (3), and we want the image to be encoded as `png`. We can also inform user, that image is going to be acquired.
+To get image, use `capture_image` method. As an argument id of the camera should be passed, along with selected resolution and image format. In our case it's camera nr 0, VGA resolution, and we want the image to be encoded as `png`. We can also inform user, that image is going to be acquired.
 
 ```c++
     comm.text_to_speech("Show me something!");
     std::this_thread::sleep_for(std::chrono::seconds(2));
     
     rapp::object::picture::Ptr picture;
-    picture = vis.capture_image(0, 3, "png");
+    picture = vis.capture_image(0, cr::vga, "png");
 
     comm.text_to_speech("Ok");
 ```

@@ -36,7 +36,8 @@ We also need some other modules, like robot capabilities and some system depende
 #include <rapp-robots-api/navigation/navigation.hpp>
 
 // convenience alias for camera parameters
-namespace cp = rapp::robot::vision::camera_params;
+using cp = rapp::robot::vision::camera_params;
+using cr = rapp::robot::vision::camera_resolution;
 ```
 
 At the start of the application we have to create robot-related objects:
@@ -60,7 +61,7 @@ Assuming we know exactly global position of our points of interest, we can just 
     vis.set_camera_params(0, camera_params);
 
     // capture image
-    rapp::object::picture::Ptr pic = vis.capture_image(0, 3, "png");
+    rapp::object::picture::Ptr pic = vis.capture_image(0, cr::vga, "png");
 
     // call cloud service
     int door_angle = rapp::cloud::hazard_detection_door_check(pic);
@@ -82,7 +83,7 @@ Another possible hazard is light source. We have to change camera parameters to 
     vis.set_camera_params(0, camera_params);
 
     // capture image
-    pic = vis.capture_image(0, 3, "png");
+    pic = vis.capture_image(0, cr::vga, "png");
 
     // call cloud service
     int light_level = rapp::cloud::hazard_detection_light_check(pic);

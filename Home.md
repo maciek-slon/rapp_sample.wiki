@@ -11,5 +11,6 @@
 
 #### Cloud services
 
+* [[High in the Clouds]] - See, what can you find in RAPP Cloud services.
 * [[Hazard detection]] - Use cloud services to detect hazard situations, like door left open or light left switched on.
 * [[Create your own cloud service]] - Unleash your imagination and create new service for others to use.

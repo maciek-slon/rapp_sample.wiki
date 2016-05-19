@@ -161,3 +161,44 @@ Arguments:
 * `goal` - desired goal
 
 Returns the planned path, as a vector of successive robot poses.
+
+### Face detection and recognition
+
+**Face detection**
+
+```c++
+std::vector<ro::face> face_detection(
+        rapp::object::picture::Ptr pic,
+        bool fast,
+        const std::string & host = "localhost",
+        const std::string & port = "9090",
+        bool debug = false
+)
+```
+
+Arguments:
+* `pic` - picture to look for faces at
+* `fast` - if set, faster, but less precise method is used to search for faces
+
+Returns list of faces found on the picture.
+
+**Face recognition**
+
+```c++
+std::vector<int> face_recognition (
+        const std::string & user,
+        rapp::object::picture::Ptr pic,
+        const std::string & model,
+        const std::vector<ro::face> & faces,
+        const std::string & host = "localhost",
+        const std::string & port = "9090",
+        bool debug = false
+)
+```
+
+Arguments:
+* `pic` - picture to recognize face at
+* `model` - existing model name
+* `faces` - list of faces detected on picture `pic`
+
+Returns list of recognized identifiers for each face.

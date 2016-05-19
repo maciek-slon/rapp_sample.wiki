@@ -113,3 +113,37 @@ Important parameters are:
 * `limit` - limit result to contain no more than set count
 
 Service returns list of detected objects (`rapp::object::object`)
+
+### Path planning
+
+Rapp_path_planning is used in the RAPP case to plan path from given pose to given goal. More information can be found on [path planning wiki](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Path-planner).
+
+**Upload map**
+
+```c++
+int path_planning_upload_map(
+        const std::string & yaml_name, 
+        const std::string & png_name, 
+        const std::string & user_name, 
+        const std::string & map_name,
+        const std::string & host = "localhost",
+        const std::string & port = "9090",
+        bool debug = false
+)
+```
+
+**Plan path**
+
+```c++
+std::vector<ro::pose_stamped> path_planning_plan(
+        const std::string & user,
+        const std::string & map,
+        const std::string & robot,
+        const std::string & algorithm,
+        const ro::pose_stamped & start,
+        const ro::pose_stamped & goal,
+        const std::string & host = "localhost",
+        const std::string & port = "9090",
+        bool debug = false
+)
+```

@@ -10,3 +10,6 @@ To compile RAPP API and sample applications, at lest C++ compiler (g++), some ex
 sudo apt-get install libboost-all-dev build-essential cmake libopencv-dev
 ```
 
+### ROS and Elektron robot simulator
+
+If you want to use simulator of Elektron mobile robot, you have to install ROS as well as a lot of dependencies. Detailed instructions are available on [[Elektron Wiki]](https://github.com/dudekw/elektron/wiki#compilation-and-installation).

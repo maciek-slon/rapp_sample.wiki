@@ -14,6 +14,41 @@ Every cloud service has three common arguments:
 
 If there is an `user` field int he call, it is used to select data folder for stored files. 
 
+#### Hazard detection
+
+Hazard detection services are created to check for possibly dangerous situations, caused by forgetfullnes. More details can be found at [hazard detection description](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Hazard-Detection)
+
+**Door check**
+
+```c++
+int hazard_detection_light_check(
+        rapp::object::picture::Ptr pic,
+        const std::string & host = "localhost",
+        const std::string & port = "9090",
+        bool debug = false
+)
+```
+
+Arguments:
+* `pic` - picture taken while looking at the point, where door frame touches the floor
+
+Returns estimated door opening angle.
+
+**Light check**
+
+```c++
+int hazard_detection_light_check(
+        rapp::object::picture::Ptr pic,
+        const std::string & host = "localhost",
+        const std::string & port = "9090",
+        bool debug = false)
+```
+
+Arguments:
+* `pic` - picture taken whille looking directly into light source, with camera exposure set to low value
+
+Returns estimated light level, between 0 (light off) to 100 (light on).
+
 #### Object recognition
 
 **Learn new object models**

@@ -1,5 +1,6 @@
 ## Getting started
 
+* [[Install]]
 * [[Create your first RApp]]
 
 ## Sample applications

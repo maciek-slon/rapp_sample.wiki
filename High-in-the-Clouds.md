@@ -116,7 +116,7 @@ Service returns list of detected objects (`rapp::object::object`)
 
 ### Path planning
 
-Rapp_path_planning is used in the RAPP case to plan path from given pose to given goal. More information can be found on [path planning wiki](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Path-planner).
+Rapp_path_planning is used in the RAPP case to plan path from given pose to given goal. User can upload his own map to use in further calls. More information can be found on [path planning wiki](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Path-planner).
 
 **Upload map**
 
@@ -131,6 +131,11 @@ int path_planning_upload_map(
         bool debug = false
 )
 ```
+
+Arguments:
+* `yaml_name` - path to the `*.yml` file with map description
+* `png_name` - path to the `*.png` file with map obstacles
+* `map_name` - name to store the map with
 
 **Plan path**
 
@@ -147,3 +152,12 @@ std::vector<ro::pose_stamped> path_planning_plan(
         bool debug = false
 )
 ```
+
+Arguments:
+* `map` - name of the map to use
+* `robot` - type of the robot to plan the path for
+* `algorithm` - path planning algorithm
+* `start` - starting point of the path
+* `goal` - desired goal
+
+Returns the planned path, as a vector of successive robot poses.

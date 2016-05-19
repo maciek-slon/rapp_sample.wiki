@@ -2,9 +2,8 @@
 
 Using robot capabilities only provides a lot of possibilities and allows developers to create awesome applications, but using services provided in RAPP Cloud can make those apps even more outstanding. There are a lot of useful services running in the cloud, allowing you to do magic things, like detect faces, recognize objects or plan robots path, just to name the few.
 
-### Available services
 
-#### General service structure
+### General service structure
 
 Every cloud service has three common arguments:
 
@@ -14,7 +13,7 @@ Every cloud service has three common arguments:
 
 If there is an `user` field int he call, it is used to select data folder for stored files. 
 
-#### Hazard detection
+### Hazard detection
 
 Hazard detection services are created to check for possibly dangerous situations, caused by forgetfullnes. More details can be found at [hazard detection description](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Hazard-Detection)
 
@@ -49,7 +48,7 @@ Arguments:
 
 Returns estimated light level, between 0 (light off) to 100 (light on).
 
-#### Object recognition
+### Object recognition
 
 **Learn new object models**
 

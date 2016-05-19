@@ -1,5 +1,7 @@
 ### Getting started
 
+* [[Install]] - Minimum set of libraries required to develop RAPP applications.
+
 * [[Create your first RApp]] - Download and compile API packages, check sample applications and create your first RAPP application from scratch
 
 ### Sample applications

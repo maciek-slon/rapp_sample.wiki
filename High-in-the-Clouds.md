@@ -202,3 +202,27 @@ Arguments:
 * `faces` - list of faces detected on picture `pic`
 
 Returns list of recognized identifiers for each face.
+
+### Automated speech recognition
+
+Automated speech recognition using Sphinx module. More information, along with arguments description, can be found at [speech detection wiki](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Speech-Detection-using-Sphinx4).
+
+```c++
+std::string speech_detection_sphinx4(
+        const std::string & fname,
+        const std::string & language,
+        const std::vector<std::string> & words,
+        const std::vector<std::string> & grammar,
+        const std::vector<std::string> & sentences,
+        const std::string & audio_source,
+        const std::string & user,
+        const std::string & host = "localhost",
+        const std::string & port = "9090",
+        bool debug = false
+)
+```
+
+Arguments:
+* `fname` - path to the recording
+* `language` - recognition language
+* `words` - list of words to recognize

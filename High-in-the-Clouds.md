@@ -116,7 +116,7 @@ Service returns list of detected objects (`rapp::object::object`)
 
 ### Path planning
 
-Rapp_path_planning is used in the RAPP case to plan path from given pose to given goal. User can upload his own map to use in further calls. More information can be found on [path planning wiki](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Path-planner).
+Rapp_path_planning is used in the RAPP case to plan path from given pose to given goal. User can upload his own map to use in further calls. More information can be found on [path planning wiki](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Path-planner). For sample code, look at [`lets_go`](https://github.com/maciek-slon/rapp_sample/tree/master/lets_go) application.
 
 **Upload map**
 

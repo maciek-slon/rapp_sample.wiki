@@ -208,7 +208,7 @@ Returns list of recognized identifiers for each face.
 Automated speech recognition using Sphinx module. More information, along with arguments description, can be found at [speech detection wiki](https://github.com/rapp-project/rapp-platform/wiki/RAPP-Speech-Detection-using-Sphinx4).
 
 ```c++
-std::string speech_detection_sphinx4(
+std::vector<std::string> speech_detection_sphinx4(
         const std::string & fname,
         const std::string & language,
         const std::vector<std::string> & words,
@@ -226,3 +226,5 @@ Arguments:
 * `fname` - path to the recording
 * `language` - recognition language
 * `words` - list of words to recognize
+
+Returns list of recognized words.

@@ -228,3 +228,21 @@ Arguments:
 * `words` - list of words to recognize
 
 Returns list of recognized words.
+
+### Send email
+
+```c++
+bool send_email (
+        const std::string & user,
+        const std::string & pass,
+        const std::string & server,
+        const std::string & mport,
+        const std::vector<std::string> & recipients,
+        const std::string & subject,
+        const std::string & body,
+        const std::vector<std::string> & files,
+        const std::string & host = "localhost",
+        const std::string & port = "9090",
+        bool debug = false
+)
+```

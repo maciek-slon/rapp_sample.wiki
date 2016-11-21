@@ -1,6 +1,6 @@
 ### RAPP vision module
 
-Most of the robots, that are designed to interact with people, are equipped with one or more video cameras. Interfacing with this sensors is done via [rapp::robot::vision](https://github.com/rapp-project/rapp-robots-api/tree/cpp/cpp/includes/rapp-robots-api/vision) class and some API objects, e.g. rapp::object::picture.
+Most of the robots, that are designed to interact with people, are equipped with one or more video cameras. Interfacing with this sensors is done via [`rapp::robot::vision`](https://github.com/rapp-project/rapp-robots-api/tree/cpp/cpp/includes/rapp-robots-api/vision) class and some API objects, e.g. `rapp::object::picture`.
 
 ### Color recognition
 
@@ -8,7 +8,7 @@ Simple, yes useful, application using vision module could be color recognition a
 
 The algorithm is rather short and easy to understand:
 * capture image
-* convert it to cv::Mat representation
+* convert it to `cv::Mat` representation
 * convert image to HSV color space
 * cut middle part to further analysis
 * calculate number of pixels for each of the color ranges
@@ -23,7 +23,7 @@ The algorithm is rather short and easy to understand:
 
 ### Coding time!
 
-After [creating a new application](Create your first RApp), you have to include few headers. We need rapp::robot::vision module along with OpenCV headers, as well as rapp::robot::communication for user interaction. In header section add:
+After [creating a new application](Create your first RApp), you have to include few headers. We need `rapp::robot::vision` module along with OpenCV headers, as well as `rapp::robot::communication` for user interaction. In header section add:
 
 ```c++
 #include <rapp-robots-api/communication/communication.hpp>

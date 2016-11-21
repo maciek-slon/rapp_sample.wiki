@@ -1,6 +1,6 @@
 ### RAPP communication module
 
-Ability to interact with the robot is one of the most important when creating human-oriented applications. Rapp communication module is implemented as [rapp::robot::communication](https://github.com/rapp-project/rapp-robots-api/tree/cpp/cpp/includes/rapp-robots-api/communication) class. 
+Ability to interact with the robot is one of the most important when creating human-oriented applications. Rapp communication module is implemented as [`rapp::robot::communication`](https://github.com/rapp-project/rapp-robots-api/tree/cpp/cpp/includes/rapp-robots-api/communication) class. 
 
 ### Guessing game
 

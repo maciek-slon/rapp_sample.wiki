@@ -137,4 +137,4 @@ Next, you have to get the path to your file using `rapp::robot::info` class (met
     comm.play_audio(info.get_path("share/talk_to_me/cheer.wav"));
 ```
 
-And that's all. More methods for communication (like sound recording, silence detection etc.) can be found in [rapp::robot::communication](https://github.com/rapp-project/rapp-robots-api/tree/cpp/cpp/includes/rapp-robots-api/communication) docs.
+And that's all. More methods for communication (like sound recording, silence detection etc.) can be found in [`rapp::robot::communication`](https://github.com/rapp-project/rapp-robots-api/tree/cpp/cpp/includes/rapp-robots-api/communication) docs.
